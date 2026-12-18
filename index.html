@@ -1,0 +1,345 @@
+
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal branding Olivia — siswi Manajemen Perkantoran yang kreatif, komunikatif, dan terus berkembang.">
+  <title>Olivia | Personal Branding</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Custom Tailwind Config for Soft Aesthetic Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#493b40',
+            muted: '#806f74',
+            rose: {
+              soft: '#b98291',
+              dark: '#8f6573',
+              hover: '#76515e'
+            },
+            paper: '#fffaf8',
+            blush: '#f3e5e5',
+            line: '#eadbd9',
+            sage: '#dfe6dd',
+            sand: '#fcf6f4'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Soft fade-in animation on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Decorative rings for hero arch */
+    .hero-arch::before,
+    .hero-arch::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+    .hero-arch::before {
+      width: 280px;
+      height: 280px;
+    }
+    .hero-arch::after {
+      width: 350px;
+      height: 350px;
+    }
+    @media (min-width: 768px) {
+      .hero-arch::before { width: 320px; height: 320px; }
+      .hero-arch::after { width: 400px; height: 400px; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-blush selection:text-rose-dark overflow-x-hidden">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-paper px-6 py-3 rounded-full text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span class="text-rose-soft">✧</span>
+    <span id="toast-message">Pesan berhasil disalin!</span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="w-full sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-line/60">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#home" class="font-serif text-2xl font-semibold tracking-wide text-ink hover:opacity-80 transition">
+        O<span class="text-rose-soft">.</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-rose-dark transition">About</a>
+        <a href="#skills" class="hover:text-rose-dark transition">Skills</a>
+        <a href="#hobbies" class="hover:text-rose-dark transition">Hobbies</a>
+        <a href="#vision" class="hover:text-rose-dark transition">Vision</a>
+        <a href="#connect" class="hidden sm:inline-block px-4 py-2 rounded-full bg-blush text-rose-dark hover:bg-rose-dark hover:text-white transition">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-20 md:pt-20 md:pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+        <!-- Hero Text -->
+        <div class="md:col-span-7 text-center md:text-left reveal active">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush/80 text-rose-dark text-[11px] font-bold tracking-[0.18em] uppercase mb-5">
+            <span>Personal Branding · 2026</span>
+          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.1] text-ink">
+            Hello, I'm <em class="text-rose-dark font-medium italic">Olivia!</em>
+          </h1>
+          <h2 class="font-serif text-xl sm:text-2xl text-rose-dark font-medium mt-4 mb-5">
+            Structured in admin, expressive at heart.
+          </h2>
+          <p class="text-muted text-base sm:text-lg leading-relaxed max-w-xl mx-auto md:mx-0">
+            A little glimpse of my personality, passion, and dreams. Saya percaya bahwa setiap langkah kecil adalah bagian dari perjalanan indah untuk terus belajar, bertumbuh, dan menjadi versi terbaik dari diri sendiri.
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-8">
+            <a href="#about" class="px-6 py-3 rounded-full bg-rose-dark text-white text-sm font-semibold shadow-sm hover:bg-rose-hover hover:-translate-y-0.5 transition duration-200">
+              Get to know me
+            </a>
+            <a href="#skills" class="px-6 py-3 rounded-full bg-white border border-line text-ink text-sm font-semibold hover:border-rose-soft hover:text-rose-dark hover:-translate-y-0.5 transition duration-200">
+              Explore my skills
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Aesthetic Art Arch -->
+        <div class="md:col-span-5 reveal active">
+          <div class="hero-arch relative w-full max-w-sm mx-auto min-h-[360px] sm:min-h-[420px] rounded-t-full rounded-b-3xl bg-gradient-to-br from-[#ead5d8] via-[#f6e9e4] to-[#e5e9df] flex items-center justify-center overflow-hidden shadow-sm border border-white/60">
+            <!-- Monogram Circle -->
+            <div class="relative z-10 w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-paper/75 backdrop-blur-sm flex items-center justify-center shadow-[0_20px_50px_rgba(158,120,131,0.2)] border border-white">
+              <span class="font-serif text-7xl sm:text-8xl italic text-rose-dark select-none">O</span>
+            </div>
+            <!-- Floating Note -->
+            <div class="absolute bottom-6 right-5 z-20 bg-paper/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl shadow-sm border border-white/80">
+              <p class="font-serif italic text-sm text-muted">Dream · Create · Grow</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. About Section -->
+    <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 md:py-20">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <span class="text-rose-dark text-xs font-bold tracking-[0.2em] uppercase">01 · Get to know me</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold mt-2 mb-3">A story about me</h2>
+        <p class="text-muted text-sm sm:text-base">Setiap orang punya cerita, keunikan, dan potensi untuk terus berkembang.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+        <!-- Quote Card -->
+        <div class="md:col-span-5 bg-blush rounded-3xl p-8 flex flex-col justify-center min-h-[260px] border border-line/40">
+          <blockquote class="font-serif text-2xl sm:text-[1.7rem] leading-snug text-[#6d505b] italic">
+            “Small steps every day can lead to beautiful places.”
+          </blockquote>
+          <small class="mt-6 text-rose-dark tracking-[0.15em] uppercase text-[11px] font-bold">
+            — A little reminder
+          </small>
+        </div>
+
+        <!-- Story Card -->
+        <div class="md:col-span-7 bg-white border border-line rounded-3xl p-8 flex flex-col justify-between shadow-sm">
+          <div class="space-y-4 text-muted text-sm sm:text-base leading-relaxed">
+            <p>
+              Halo! Saya <strong class="text-ink font-semibold">Olivia</strong>, siswi kelas XII jurusan Manajemen Perkantoran. Saya senang mempelajari hal baru, terbuka terhadap pengalaman, dan memiliki ketertarikan pada komunikasi, kreativitas, serta administrasi perkantoran.
+            </p>
+            <p>
+              Bagi saya, kerapian dalam bekerja dan kehangatan dalam berkomunikasi adalah kombinasi penting untuk membangun hubungan positif serta menjadikan setiap kesempatan sebagai pengalaman berharga.
+            </p>
+          </div>
+
+          <!-- Quick Facts -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
+            <div class="bg-sand rounded-2xl p-4 border border-line/40">
+              <span class="block text-[10px] font-bold text-rose-dark tracking-widest uppercase">Name</span>
+              <span class="text-sm font-semibold text-ink">Olivia</span>
+            </div>
+            <div class="bg-sand rounded-2xl p-4 border border-line/40">
+              <span class="block text-[10px] font-bold text-rose-dark tracking-widest uppercase">Class</span>
+              <span class="text-sm font-semibold text-ink">XII (Senior Year)</span>
+            </div>
+            <div class="bg-sand rounded-2xl p-4 border border-line/40">
+              <span class="block text-[10px] font-bold text-rose-dark tracking-widest uppercase">Major</span>
+              <span class="text-sm font-semibold text-ink">Manajemen Perkantoran</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Skills Section -->
+    <section id="skills" class="w-full bg-[#fbf5f3] border-y border-line/60 py-16 md:py-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12 reveal">
+          <span class="text-rose-dark text-xs font-bold tracking-[0.2em] uppercase">02 · What I can do</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold mt-2 mb-3">My strengths</h2>
+          <p class="text-muted text-sm sm:text-base">Kemampuan yang terus saya asah melalui proses belajar dan pengalaman.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <!-- Skill 1 -->
+          <article class="bg-white border border-line rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+            <div class="relative h-40 w-full bg-blush overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=600&q=80"
+                alt="Meja kerja rapi dengan laptop untuk keterampilan komputer"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3e5e5/8f6573?text=Computer+Skills';"
+              >
+            </div>
+            <div class="p-6 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-blush flex items-center justify-center text-base text-rose-dark mb-4 -mt-11 relative z-10 border-2 border-white shadow-sm">⌨</div>
+              <h3 class="font-serif text-xl font-semibold mb-2 text-ink">Computer Skills</h3>
+              <p class="text-muted text-sm leading-relaxed">Mampu mengoperasikan komputer untuk mendukung kegiatan dan pekerjaan administrasi secara rapi.</p>
+            </div>
+          </article>
+
+          <!-- Skill 2 -->
+          <article class="bg-white border border-line rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+            <div class="relative h-40 w-full bg-blush overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
+                alt="Suasana komunikasi dan menulis pesan"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3e5e5/8f6573?text=Communication';"
+              >
+            </div>
+            <div class="p-6 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-blush flex items-center justify-center text-base text-rose-dark mb-4 -mt-11 relative z-10 border-2 border-white shadow-sm">✉</div>
+              <h3 class="font-serif text-xl font-semibold mb-2 text-ink">Communication</h3>
+              <p class="text-muted text-sm leading-relaxed">Mampu berkomunikasi dengan baik, menyampaikan ide dengan jelas, dan membangun relasi positif.</p>
+            </div>
+          </article>
+
+          <!-- Skill 3 -->
+          <article class="bg-white border border-line rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+            <div class="relative h-40 w-full bg-blush overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+                alt="Kolaborasi dan kerja sama tim"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3e5e5/8f6573?text=Teamwork';"
+              >
+            </div>
+            <div class="p-6 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-blush flex items-center justify-center text-base text-rose-dark mb-4 -mt-11 relative z-10 border-2 border-white shadow-sm">♡</div>
+              <h3 class="font-serif text-xl font-semibold mb-2 text-ink">Teamwork</h3>
+              <p class="text-muted text-sm leading-relaxed">Senang bekerja sama, saling mendukung, dan menghargai kontribusi setiap anggota tim.</p>
+            </div>
+          </article>
+
+          <!-- Skill 4 -->
+          <article class="bg-white border border-line rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+            <div class="relative h-40 w-full bg-blush overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
+                alt="Inspirasi dan kreativitas seni"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3e5e5/8f6573?text=Creativity';"
+              >
+            </div>
+            <div class="p-6 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-blush flex items-center justify-center text-base text-rose-dark mb-4 -mt-11 relative z-10 border-2 border-white shadow-sm">✧</div>
+              <h3 class="font-serif text-xl font-semibold mb-2 text-ink">Creativity</h3>
+              <p class="text-muted text-sm leading-relaxed">Terbuka pada ide baru dan bersemangat mengembangkan kreativitas serta kemampuan diri.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Hobbies Section -->
+    <section id="hobbies" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 md:py-20">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <span class="text-rose-dark text-xs font-bold tracking-[0.2em] uppercase">03 · Things I love</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold mt-2 mb-3">My little happiness</h2>
+        <p class="text-muted text-sm sm:text-base">Hal-hal sederhana yang membuat hari saya lebih berwarna.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <article class="bg-gradient-to-br from-white via-white to-[#f8eeee] border border-line rounded-3xl overflow-hidden text-center hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+          <div class="relative h-52 w-full bg-blush overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80"
+              alt="Peralatan makeup estetik bernuansa lembut"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x500/f3e5e5/8f6573?text=Makeup';"
+            >
+          </div>
+          <div class="p-7 pt-0 flex-1 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-paper border border-line shadow-sm flex items-center justify-center text-2xl -mt-6 mb-4 relative z-10" aria-hidden="true">💄</div>
+            <h3 class="font-serif text-2xl font-semibold mb-2 text-ink">Makeup</h3>
+            <p class="text-muted text-sm leading-relaxed">Ruang untuk berekspresi, mengeksplorasi kreativitas, dan menikmati detail keindahan.</p>
+          </div>
+        </article>
+
+        <article class="bg-gradient-to-br from-white via-white to-[#f8eeee] border border-line rounded-3xl overflow-hidden text-center hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+          <div class="relative h-52 w-full bg-blush overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80"
+              alt="Aktivitas memasak dan membuat kue di dapur"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x500/f3e5e5/8f6573?text=Cooking';"
+            >
+          </div>
+          <div class="p-7 pt-0 flex-1 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-paper border border-line shadow-sm flex items-center justify-center text-2xl -mt-6 mb-4 relative z-10" aria-hidden="true">🥐</div>
+            <h3 class="font-serif text-2xl font-semibold mb-2 text-ink">Cooking</h3>
+            <p class="text-muted text-sm leading-relaxed">Cara menyenangkan untuk mencoba hal baru, berkreasi di dapur, dan berbagi kebahagiaan.</p>
+          </div>
+        </article>
+
+        <article class="bg-gradient-to-br from-white via-white to-[#f8eeee] border border-line rounded-3xl overflow-hidden text-center hover:-translate-y-1 hover:shadow-md transition duration-300 flex flex-col">
+          <div class="relative h-52 w-full bg-blush overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80"
+              alt="Mikrofon untuk hobi bernyanyi"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x500/f3e5e5/8f6573?text=Singing';"
+            >
+          </div>
+          <div class="p-7 pt-0 flex-1 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-paper border border-line shadow-sm flex items-center justify-center text-2xl -mt-6 mb-4 relative z-10" aria-hidden="true">🎤</div>
+            <h3 class="font-serif text-2xl font-semibold mb-2 text-ink">Singing</h3>
+            <p class="text-muted text-sm leading-relaxed">Salah satu cara saya mengekspresikan diri, melepas penat, dan menikmati setiap momen.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Vision Section -->
+    <section id="vision" class="max-w-5xl mx-auto px-5 sm:px-8 pb-16">
+      <div class="bg-sage rounded-3xl px-6 py-14 sm:px-12 sm:py-16 text-center reveal shadow-sm">
+        <span class="text-[#566457] text-xs font-bold tracking-[0.2em] uppercase">04 · Looking forward</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2 mb-4">My future vision</h2>
+        <p class="max-w-2xl mx-auto text-[#556356] text-sm sm:text-base leading-relaxed">
+          Saya ingin menjadi pribadi yang mandiri, percaya diri, profesional, dan berwawasan l
