@@ -43,15 +43,11 @@
   </script>
 
   <style>
-    /* Soft fade-in animation on scroll */
+    /* Safe fade-in animation: content is ALWAYS visible by default */
     .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-    .reveal.active {
       opacity: 1;
       transform: translateY(0);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
     }
 
     /* Decorative rings for hero arch */
@@ -183,7 +179,7 @@
             </div>
             <div class="bg-sand rounded-2xl p-4 border border-line/40">
               <span class="block text-[10px] font-bold text-rose-dark tracking-widest uppercase">Class</span>
-              <span class="text-sm font-semibold text-ink">XII (Senior Year)</span>
+              <span class="text-sm font-semibold text-ink">XII</span>
             </div>
             <div class="bg-sand rounded-2xl p-4 border border-line/40">
               <span class="block text-[10px] font-bold text-rose-dark tracking-widest uppercase">Major</span>
@@ -340,4 +336,98 @@
         <span class="text-[#566457] text-xs font-bold tracking-[0.2em] uppercase">04 · Looking forward</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2 mb-4">My future vision</h2>
         <p class="max-w-2xl mx-auto text-[#556356] text-sm sm:text-base leading-relaxed">
-          Saya ingin menjadi pribadi yang mandiri, percaya diri, profesional, dan berwawasan l
+          Saya ingin menjadi pribadi yang mandiri, percaya diri, profesional, dan berwawasan luas. Saya berharap dapat mengembangkan kemampuan di bidang perkantoran, membangun relasi yang baik, serta memberikan kontribusi positif di lingkungan kerja.
+        </p>
+        <div class="font-serif italic text-xl sm:text-2xl text-[#6b505b] mt-8">
+          “Bloom at your own pace, and never stop becoming.”
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Connect / Brand Bio Snippet Section -->
+    <section id="connect" class="max-w-5xl mx-auto px-5 sm:px-8 pb-20">
+      <div class="bg-white border border-line rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 reveal shadow-sm">
+        <div class="text-center md:text-left">
+          <span class="text-rose-dark text-[11px] font-bold tracking-[0.2em] uppercase">Let's connect</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-1 mb-2">Say hello or collaborate</h3>
+          <p class="text-muted text-sm max-w-md">Salin bio singkat saya untuk profil media sosial atau portofolio pribadi.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button type="button" id="copyBioBtn" class="px-5 py-3 rounded-full bg-rose-dark text-white text-sm font-semibold hover:bg-rose-hover transition shadow-sm cursor-pointer">
+            Copy Short Bio
+          </button>
+          <a href="#home" class="px-5 py-3 rounded-full bg-sand border border-line text-ink text-sm font-semibold hover:border-rose-soft transition">
+            Back to top ↑
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-line/60 bg-paper py-10 text-center">
+    <div class="max-w-5xl mx-auto px-5">
+      <strong class="font-serif text-2xl text-rose-dark font-semibold block">Olivia</strong>
+      <p class="text-muted text-sm mt-1">Dream · Create · Inspire</p>
+      <span class="block text-muted/70 text-xs mt-3">© 2026 · Personal Branding Profile</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Reveal animation on scroll using IntersectionObserver
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+            }
+          });
+        }, { threshold: 0.12 });
+
+        reveals.forEach(el => observer.observe(el));
+      } catch (err) {
+        // Fallback: make all elements visible if observer fails
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+      }
+
+      // Copy Short Bio button (using execCommand for iframe compatibility)
+      const copyBioBtn = document.getElementById('copyBioBtn');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        }, 2500);
+      }
+
+      if (copyBioBtn) {
+        copyBioBtn.addEventListener('click', () => {
+          const bioText = 'Olivia | XII Manajemen Perkantoran ✨\nStructured in admin, expressive at heart.\nMakeup · Cooking · Singing';
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = bioText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Bio singkat berhasil disalin!');
+          } catch (error) {
+            showToast('Gagal menyalin bio.');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+```
